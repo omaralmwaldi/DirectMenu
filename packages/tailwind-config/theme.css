@@ -1,0 +1,44 @@
+/*
+ * DirectMenu shared Tailwind v4 theme — tokens from DESIGN.md.
+ * "Precise Concierge": charcoal + sky blue, Montserrat/Inter, soft elevation.
+ * Both apps @import this after `@import "tailwindcss"`.
+ */
+@theme {
+  /* Colors */
+  --color-surface: #fcf9f8;
+  --color-surface-base: #f9fafb;
+  --color-surface-card: #ffffff;
+  --color-primary: #2d3436;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #2d3436;
+  --color-secondary: #b5ebff;
+  --color-on-surface: #1b1b1c;
+  --color-muted: #636e72;
+  --color-border-subtle: #dfe6e9;
+  --color-error: #ba1a1a;
+
+  /* Typography — fed by next/font CSS vars set on <html>. */
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
+
+  /* Shape — "Optimistically Rounded". */
+  --radius-input: 0.5rem;
+  --radius-card: 1rem;
+  --radius-hero: 1.5rem;
+
+  /* Elevation — Soft Ambient Shadows. */
+  --shadow-card: 0 4px 20px rgba(45, 52, 70, 0.04);
+  --shadow-float: 0 8px 30px rgba(45, 52, 70, 0.08);
+}
+
+@layer base {
+  body {
+    @apply bg-surface-base text-on-surface font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+  }
+}

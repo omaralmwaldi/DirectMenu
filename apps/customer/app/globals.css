@@ -1,0 +1,10 @@
+@import "tailwindcss";
+@import "@repo/tailwind-config/theme.css";
+
+/* Scan this app's source for class names (node_modules auto-ignored). */
+@source "../";
+
+/* Customer PWA uses the warmer off-white base for food imagery. */
+body {
+  @apply bg-surface;
+}
