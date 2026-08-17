@@ -4,6 +4,12 @@ packages:
 allowBuilds:
   '@prisma/client': set this to true or false
   '@prisma/engines': set this to true or false
-  esbuild: true
+  esbuild: set this to true or false
   prisma: set this to true or false
-  sharp: true
+  sharp: set this to true or false
+onlyBuiltDependencies:
+  - "@prisma/client"
+  - "@prisma/engines"
+  - esbuild
+  - prisma
+  - sharp
