@@ -21,7 +21,10 @@ app.all("/api/auth/*", toNodeHandler(auth));
 
 app.use(express.json());
 
-// Additional routes (healthcheck, etc.) added in later ticket steps.
+// Healthcheck — proves the API server is up and reachable.
+app.get("/health", (_req, res) => {
+  res.json({ status: "ok" });
+});
 
 app.listen(port, () => {
   console.log(`[api] listening on http://localhost:${port}`);
