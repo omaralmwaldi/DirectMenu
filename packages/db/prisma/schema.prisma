@@ -22,8 +22,28 @@ model User {
   updatedAt     DateTime  @updatedAt
   sessions      Session[]
   accounts      Account[]
+  restaurants   Restaurant[]
 
   @@map("user")
+}
+
+// A restaurant owned by a staff user. Currency is fixed to SAR (KSA/GCC);
+// vatRate is owner-configurable (KSA standard is 15%). Branches hang off this
+// in later steps of this ticket.
+model Restaurant {
+  id        String   @id @default(cuid())
+  ownerId   String
+  owner     User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  name      String
+  // Percentage points, e.g. 15.00 = 15%. Configurable per restaurant.
+  vatRate   Decimal  @default(15) @db.Decimal(5, 2)
+  // Fixed to SAR for now; not client-editable.
+  currency  String   @default("SAR")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([ownerId])
+  @@map("restaurant")
 }
 
 model Session {
